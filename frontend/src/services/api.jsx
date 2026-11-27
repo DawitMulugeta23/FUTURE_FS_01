@@ -1,7 +1,8 @@
 import axios from "axios";
 
-// IMPORTANT: Using your live Render backend URL
-const API_BASE_URL = "https://future-fs-01-2-bfg2.onrender.com/api";
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api"
+).replace(/\/+$/, "");
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -10,16 +11,21 @@ const api = axios.create({
   },
 });
 
-// Add token to requests
-// api.interceptors.request.use((config) => {
-// const token = localStorage.getItem("token");
-// if (token) {
-// config.headers.Authorization = `Bearer ${token}`;
-// }
-// return config;});
+// Attach the current admin session token to API requests.
+api.interceptors.request.use((config) => {
+  const token = sessionStorage.getItem("token");
+
+  if (token) {
+    config.headers = config.headers || {};
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+
+  return config;
+});
 
 export const authAPI = {
   login: (credentials) => api.post("/auth/login", credentials),
+  me: () => api.get("/auth/me"),
 };
 
 export const projectsAPI = {
@@ -52,7 +58,6 @@ export const settingsAPI = {
   getProfileImage: () => api.get("/settings/profile-image"),
   updateProfileImage: (profileImage) =>
     api.put("/settings/profile-image", { profileImage }),
-  // Add these new methods
   getAdminPath: () => api.get("/settings/admin-path"),
   updateAdminPath: (adminPath) =>
     api.put("/settings/admin-path", { adminPath }),
@@ -62,6 +67,7 @@ export const uploadAPI = {
   uploadImage: (file) => {
     const formData = new FormData();
     formData.append("image", file);
+
     return api.post("/upload", formData, {
       headers: { "Content-Type": "multipart/form-data" },
     });
@@ -70,8 +76,8 @@ export const uploadAPI = {
 };
 
 export const contactAPI = {
-  sendMessage: (data) => api.post('/contact', data),
-  getAllMessages: () => api.get('/contact/messages'),
+  sendMessage: (data) => api.post("/contact", data),
+  getAllMessages: () => api.get("/contact/messages"),
   markAsRead: (id) => api.put(`/contact/messages/${id}/read`),
   deleteMessage: (id) => api.delete(`/contact/messages/${id}`),
 };

@@ -1,13 +1,11 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { authAPI } from "../services/api";
 
-const Login = () => {
+const Login = ({ onLogin }) => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -15,12 +13,16 @@ const Login = () => {
     setError("");
 
     try {
-      const response = await authAPI.login({ username, password });
+      const response = await authAPI.login({
+        username: username.trim(),
+        password,
+      });
 
-      localStorage.setItem("token", response.data.token);
-      localStorage.setItem("username", response.data.username);
+      sessionStorage.setItem("token", response.data.token);
+      sessionStorage.setItem("username", response.data.username);
 
-      navigate("/admin");
+      setPassword("");
+      onLogin?.();
     } catch (err) {
       if (err.response) {
         setError(
@@ -29,7 +31,7 @@ const Login = () => {
         );
       } else if (err.request) {
         setError(
-          "Cannot connect to server. Please check if backend is running.",
+          "Cannot connect to server. Please check if the backend is running.",
         );
       } else {
         setError("An error occurred. Please try again.");
@@ -40,33 +42,44 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-900 to-purple-900">
-      <div className="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-2xl w-96">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-900 to-purple-900 px-4">
+      <div className="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-2xl w-full max-w-md">
         <div className="text-center mb-8">
           <div className="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
             <span className="text-2xl font-black text-white">DM</span>
           </div>
+
           <h2 className="text-2xl font-bold text-gray-800 dark:text-white">
-            Admin Login <br/> allowed only for the person that have permission!
+            Admin Login
           </h2>
+
           <p className="text-gray-500 dark:text-gray-400 text-sm mt-2">
-            Enter your credentials to access the admin panel
+            Authorized administrators only. Enter your credentials to continue.
           </p>
         </div>
 
         {error && (
-          <div className="bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 p-3 rounded-xl mb-4 text-sm text-center">
+          <div
+            role="alert"
+            className="bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 p-3 rounded-xl mb-4 text-sm text-center"
+          >
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            <label
+              htmlFor="admin-username"
+              className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+            >
               Username
             </label>
+
             <input
+              id="admin-username"
               type="text"
+              autoComplete="username"
               placeholder="Enter username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
@@ -76,11 +89,17 @@ const Login = () => {
           </div>
 
           <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            <label
+              htmlFor="admin-password"
+              className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+            >
               Password
             </label>
+
             <input
+              id="admin-password"
               type="password"
+              autoComplete="current-password"
               placeholder="Enter password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -94,7 +113,7 @@ const Login = () => {
             disabled={loading}
             className="w-full bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {loading ? "Logging in..." : "Login"}
+            {loading ? "Authenticating..." : "Login"}
           </button>
         </form>
       </div>

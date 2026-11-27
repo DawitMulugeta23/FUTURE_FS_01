@@ -2,37 +2,196 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ========================================
+   PORTFOLIO DESIGN SYSTEM
+======================================== */
+
+:root {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  color-scheme: dark;
+  scroll-behavior: smooth;
+
+  --color-background: #080d1a;
+  --color-surface: #101a2d;
+  --color-primary: #3b82f6;
+  --color-accent: #8b5cf6;
+  --color-text: #f8fafc;
+  --color-muted: #94a3b8;
+}
+
+/* ========================================
+   GLOBAL RESET
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+body,
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  color: #ffffff;
+  background: #2563eb;
+}
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080d1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6;
+}
+
+/* ========================================
+   SECTION FOUNDATION
+======================================== */
 
 section {
-  min-height: 100vh;
-  padding-top: 70px;
-  padding-bottom: 40px;
+  position: relative;
+  width: 100%;
+  scroll-margin-top: 80px;
 }
 
-/* Reduce spacing between specific sections */
-#about {
-  padding-bottom: 20px;
+/* Consistent reusable content width */
+.container {
+  width: min(100% - 2.5rem, 1200px);
+  margin-inline: auto;
 }
 
-#skills {
-  padding-top: 20px;
+/* ========================================
+   REUSABLE ANIMATIONS
+======================================== */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* Reduce spacing between all sections */
-section + section {
-  margin-top: -40px;
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
-/* Hero section specific spacing */
-#home {
-  padding-top: 70px;
-  padding-bottom: 30px;
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 15px rgb(59 130 246 / 10%);
+  }
+
+  50% {
+    box-shadow: 0 0 30px rgb(59 130 246 / 25%);
+  }
 }
 
-/* Last section spacing */
-#contact {
-  padding-bottom: 40px;
+.animate-fade-up {
+  animation: fade-up 0.7s ease-out both;
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 640px) {
+  .container {
+    width: min(100% - 2rem, 1200px);
+  }
 }

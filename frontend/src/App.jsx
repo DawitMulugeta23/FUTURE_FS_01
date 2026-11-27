@@ -1,3 +1,4 @@
+import "./App.css";
 import { useSelector } from "react-redux";
 import { Route, HashRouter as Router, Routes } from "react-router-dom";
 import About from "./components/About";
@@ -13,9 +14,14 @@ const MainApp = () => {
 
   return (
     <div
-      className={`font-sans transition-all duration-500 ${isDark ? "bg-slate-900" : "bg-white"}`}
+      className={`min-h-screen font-sans transition-colors duration-300 ${
+        isDark
+          ? "bg-[#080d1a] text-white"
+          : "bg-[#f8faff] text-slate-900"
+      }`}
     >
       <Navbar />
+
       <main>
         <Hero />
         <About />
@@ -23,15 +29,61 @@ const MainApp = () => {
         <Projects />
         <Contact />
       </main>
+
       <footer
-        className={`py-4 text-center text-sm border-t transition-all duration-500 ${
+        className={`border-t px-6 py-8 transition-colors duration-300 ${
           isDark
-            ? "bg-slate-900 text-gray-400 border-slate-800"
-            : "bg-white text-gray-600 border-gray-200"
+            ? "border-white/10 bg-[#080d1a]"
+            : "border-slate-200 bg-white"
         }`}
       >
-        © {new Date().getFullYear()} - Developed by Dawit Mulugeta | CS Student
-        at DBU
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
+          <div>
+            <a
+              href="#/"
+              className="text-lg font-black tracking-tight transition-colors hover:text-blue-500"
+            >
+              Dawit<span className="text-blue-500">.</span>
+            </a>
+
+            <p
+              className={`mt-1 text-xs ${
+                isDark ? "text-slate-500" : "text-slate-500"
+              }`}
+            >
+              Building practical solutions through technology.
+            </p>
+          </div>
+
+          <div
+            className={`text-xs ${
+              isDark ? "text-slate-500" : "text-slate-500"
+            }`}
+          >
+            © {new Date().getFullYear()} Dawit Mulugeta. All rights reserved.
+          </div>
+
+          <a
+            href="#hero"
+            className="group flex items-center gap-2 text-xs font-semibold text-blue-500 transition-colors hover:text-blue-400"
+          >
+            Back to top
+            <svg
+              className="h-4 w-4 transition-transform group-hover:-translate-y-1"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 19V5m-7 7 7-7 7 7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
       </footer>
     </div>
   );
@@ -42,6 +94,7 @@ function App() {
     <Router>
       <Routes>
         <Route path="/love" element={<AdminPanel />} />
+        <Route path="/admin" element={<AdminPanel />} />
         <Route path="/*" element={<MainApp />} />
       </Routes>
     </Router>

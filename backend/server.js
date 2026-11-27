@@ -5,6 +5,8 @@ const multer = require("multer");
 const cloudinary = require("cloudinary").v2;
 const path = require("path");
 const nodemailer = require("nodemailer");
+const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
 require("dotenv").config();
 
 const app = express();
@@ -113,6 +115,92 @@ app.use((req, res, next) => {
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// ==================== ADMIN AUTHENTICATION ====================
+
+const requireAdmin = (req, res, next) => {
+  const authorization = req.headers.authorization || "";
+  const token = authorization.startsWith("Bearer ")
+    ? authorization.slice(7)
+    : null;
+
+  if (!token) {
+    return res.status(401).json({ error: "Authentication required." });
+  }
+
+  try {
+    const payload = jwt.verify(token, process.env.JWT_SECRET);
+
+    if (payload.role !== "admin") {
+      return res.status(403).json({ error: "Admin access required." });
+    }
+
+    req.admin = payload;
+    next();
+  } catch (error) {
+    return res.status(401).json({ error: "Invalid or expired session." });
+  }
+};
+
+app.post("/api/auth/login", async (req, res) => {
+  try {
+    const { username, password } = req.body || {};
+
+    if (
+      !process.env.ADMIN_USERNAME ||
+      !process.env.ADMIN_PASSWORD_HASH ||
+      !process.env.JWT_SECRET
+    ) {
+      return res.status(503).json({
+        error: "Admin authentication is not configured on the server.",
+      });
+    }
+
+    if (
+      typeof username !== "string" ||
+      typeof password !== "string" ||
+      !username.trim() ||
+      !password
+    ) {
+      return res.status(400).json({ error: "Username and password are required." });
+    }
+
+    const passwordMatches = await bcrypt.compare(
+      password,
+      process.env.ADMIN_PASSWORD_HASH,
+    );
+
+    if (
+      username.trim() !== process.env.ADMIN_USERNAME ||
+      !passwordMatches
+    ) {
+      return res.status(401).json({ error: "Invalid username or password." });
+    }
+
+    const token = jwt.sign(
+      { role: "admin", username: process.env.ADMIN_USERNAME },
+      process.env.JWT_SECRET,
+      { expiresIn: "8h" },
+    );
+
+    return res.json({
+      token,
+      username: process.env.ADMIN_USERNAME,
+      expiresIn: 28800,
+    });
+  } catch (error) {
+    console.error("Admin login error:", error);
+    return res.status(500).json({ error: "Unable to complete login." });
+  }
+});
+
+app.get("/api/auth/me", requireAdmin, (req, res) => {
+  return res.json({
+    username: req.admin.username,
+    role: req.admin.role,
+  });
+});
+
+
 // MongoDB Connection with retry logic
 const MONGODB_URI =
   process.env.MONGODB_URI || "mongodb://localhost:27017/portfolio";
@@ -202,7 +290,7 @@ const Contact = mongoose.model("Contact", contactSchema);
 
 // ==================== IMAGE UPLOAD ROUTE ====================
 
-app.post("/api/upload", upload.single("image"), async (req, res) => {
+app.post("/api/upload", requireAdmin, upload.single("image"), async (req, res) => {
   try {
     if (!req.file) {
       return res.status(400).json({ error: "No image file provided" });
@@ -226,7 +314,7 @@ app.post("/api/upload", upload.single("image"), async (req, res) => {
   }
 });
 
-app.delete("/api/upload/:publicId", async (req, res) => {
+app.delete("/api/upload/:publicId", requireAdmin, async (req, res) => {
   try {
     const { publicId } = req.params;
     await cloudinary.uploader.destroy(publicId);
@@ -381,7 +469,7 @@ app.post("/api/contact", async (req, res) => {
   }
 });
 
-app.get("/api/contact/messages", async (req, res) => {
+app.get("/api/contact/messages", requireAdmin, async (req, res) => {
   try {
     const messages = await Contact.find().sort({ createdAt: -1 });
     res.json(messages);
@@ -390,7 +478,7 @@ app.get("/api/contact/messages", async (req, res) => {
   }
 });
 
-app.put("/api/contact/messages/:id/read", async (req, res) => {
+app.put("/api/contact/messages/:id/read", requireAdmin, async (req, res) => {
   try {
     const message = await Contact.findByIdAndUpdate(
       req.params.id,
@@ -404,7 +492,7 @@ app.put("/api/contact/messages/:id/read", async (req, res) => {
   }
 });
 
-app.delete("/api/contact/messages/:id", async (req, res) => {
+app.delete("/api/contact/messages/:id", requireAdmin, async (req, res) => {
   try {
     await Contact.findByIdAndDelete(req.params.id);
     res.json({ message: "Message deleted successfully" });
@@ -415,7 +503,7 @@ app.delete("/api/contact/messages/:id", async (req, res) => {
 
 // ==================== TEST EMAIL ROUTE ====================
 
-app.get("/api/test-email", async (req, res) => {
+app.get("/api/test-email", requireAdmin, async (req, res) => {
   try {
     if (!process.env.SMTP_PASS) {
       return res.status(400).json({
@@ -459,7 +547,7 @@ app.get("/api/projects", async (req, res) => {
   }
 });
 
-app.post("/api/projects", async (req, res) => {
+app.post("/api/projects", requireAdmin, async (req, res) => {
   try {
     const project = new Project(req.body);
     await project.save();
@@ -469,7 +557,7 @@ app.post("/api/projects", async (req, res) => {
   }
 });
 
-app.put("/api/projects/:id", async (req, res) => {
+app.put("/api/projects/:id", requireAdmin, async (req, res) => {
   try {
     const project = await Project.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
@@ -481,7 +569,7 @@ app.put("/api/projects/:id", async (req, res) => {
   }
 });
 
-app.delete("/api/projects/:id", async (req, res) => {
+app.delete("/api/projects/:id", requireAdmin, async (req, res) => {
   try {
     await Project.findByIdAndDelete(req.params.id);
     res.json({ message: "Project deleted successfully" });
@@ -501,7 +589,7 @@ app.get("/api/skills", async (req, res) => {
   }
 });
 
-app.post("/api/skills", async (req, res) => {
+app.post("/api/skills", requireAdmin, async (req, res) => {
   try {
     const skill = new Skill(req.body);
     await skill.save();
@@ -511,7 +599,7 @@ app.post("/api/skills", async (req, res) => {
   }
 });
 
-app.put("/api/skills/:id", async (req, res) => {
+app.put("/api/skills/:id", requireAdmin, async (req, res) => {
   try {
     const skill = await Skill.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
@@ -523,7 +611,7 @@ app.put("/api/skills/:id", async (req, res) => {
   }
 });
 
-app.delete("/api/skills/:id", async (req, res) => {
+app.delete("/api/skills/:id", requireAdmin, async (req, res) => {
   try {
     await Skill.findByIdAndDelete(req.params.id);
     res.json({ message: "Skill deleted successfully" });
@@ -543,7 +631,7 @@ app.get("/api/certificates", async (req, res) => {
   }
 });
 
-app.post("/api/certificates", async (req, res) => {
+app.post("/api/certificates", requireAdmin, async (req, res) => {
   try {
     const certificate = new Certificate(req.body);
     await certificate.save();
@@ -553,7 +641,7 @@ app.post("/api/certificates", async (req, res) => {
   }
 });
 
-app.put("/api/certificates/:id", async (req, res) => {
+app.put("/api/certificates/:id", requireAdmin, async (req, res) => {
   try {
     const certificate = await Certificate.findByIdAndUpdate(
       req.params.id,
@@ -568,7 +656,7 @@ app.put("/api/certificates/:id", async (req, res) => {
   }
 });
 
-app.delete("/api/certificates/:id", async (req, res) => {
+app.delete("/api/certificates/:id", requireAdmin, async (req, res) => {
   try {
     await Certificate.findByIdAndDelete(req.params.id);
     res.json({ message: "Certificate deleted successfully" });
@@ -591,7 +679,7 @@ app.get("/api/settings/work-status", async (req, res) => {
   }
 });
 
-app.put("/api/settings/work-status", async (req, res) => {
+app.put("/api/settings/work-status", requireAdmin, async (req, res) => {
   try {
     const { workStatus } = req.body;
     const setting = await Setting.findOneAndUpdate(
@@ -620,7 +708,7 @@ app.get("/api/settings/cv", async (req, res) => {
   }
 });
 
-app.put("/api/settings/cv", async (req, res) => {
+app.put("/api/settings/cv", requireAdmin, async (req, res) => {
   try {
     const { cvUrl } = req.body;
     const setting = await Setting.findOneAndUpdate(
@@ -649,7 +737,7 @@ app.get("/api/settings/profile-image", async (req, res) => {
   }
 });
 
-app.put("/api/settings/profile-image", async (req, res) => {
+app.put("/api/settings/profile-image", requireAdmin, async (req, res) => {
   try {
     const { profileImage } = req.body;
     const setting = await Setting.findOneAndUpdate(
@@ -678,8 +766,8 @@ app.get("/api/settings/admin-path", async (req, res) => {
   }
 });
 
-// Update admin path (no authentication required)
-app.put("/api/settings/admin-path", async (req, res) => {
+// Update admin path (admin authentication required)
+app.put("/api/settings/admin-path", requireAdmin, async (req, res) => {
   try {
     const { adminPath } = req.body;
 

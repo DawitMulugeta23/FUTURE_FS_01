@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import Login from "./Login";
 import {
+  authAPI,
   certificatesAPI,
   projectsAPI,
   settingsAPI,
@@ -10,6 +12,8 @@ import {
 
 const AdminPanel = () => {
   const isDark = useSelector((state) => state.nav.darkMode);
+  const [authReady, setAuthReady] = useState(false);
+  const [authenticated, setAuthenticated] = useState(false);
   const [activeTab, setActiveTab] = useState("projects");
   const [projects, setProjects] = useState([]);
   const [skills, setSkills] = useState([]);
@@ -24,8 +28,45 @@ const AdminPanel = () => {
   const [updatingPath, setUpdatingPath] = useState(false);
 
   useEffect(() => {
-    fetchAllData();
-    fetchAdminPath();
+    let isMounted = true;
+
+    const validateSession = async () => {
+      const token = sessionStorage.getItem("token");
+
+      if (!token) {
+        if (isMounted) {
+          setLoading(false);
+          setAuthReady(true);
+        }
+        return;
+      }
+
+      try {
+        await authAPI.me();
+
+        if (!isMounted) return;
+
+        setAuthenticated(true);
+        await Promise.all([fetchAllData(), fetchAdminPath()]);
+      } catch (error) {
+        sessionStorage.removeItem("token");
+        sessionStorage.removeItem("username");
+
+        if (isMounted) {
+          setLoading(false);
+        }
+      } finally {
+        if (isMounted) {
+          setAuthReady(true);
+        }
+      }
+    };
+
+    validateSession();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const fetchAllData = async () => {
@@ -181,6 +222,20 @@ const AdminPanel = () => {
     } catch (error) {
       console.error("Error updating status:", error);
     }
+  };
+
+  const handleLogout = () => {
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("username");
+    setAuthenticated(false);
+    setEditingItem(null);
+    setFormData({});
+  };
+
+  const handleLogin = () => {
+    setAuthenticated(true);
+    fetchAllData();
+    fetchAdminPath();
   };
 
   const renderForm = () => {
@@ -379,7 +434,7 @@ const AdminPanel = () => {
     }
   };
 
-  if (loading) {
+  if (!authReady || (authenticated && loading)) {
     return (
       <div
         className={`min-h-screen flex items-center justify-center ${isDark ? "bg-slate-900" : "bg-gray-50"}`}
@@ -387,6 +442,10 @@ const AdminPanel = () => {
         <div className="inline-block w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
+  }
+
+  if (!authenticated) {
+    return <Login onLogin={handleLogin} />;
   }
 
   return (
@@ -406,6 +465,13 @@ const AdminPanel = () => {
                 {workStatus ? "Yes" : "No"}
               </button>
             </div>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="px-4 py-2 rounded-lg bg-red-600 text-white hover:bg-red-700 transition-all"
+            >
+              Logout
+            </button>
             <a
               href="#/"
               className="px-4 py-2 rounded-lg bg-gray-600 text-white hover:bg-gray-700 transition-all"
