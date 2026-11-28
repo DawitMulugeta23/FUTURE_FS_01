@@ -3,10 +3,27 @@ import { motion } from "framer-motion";
 import { Award, Trophy } from "lucide-react";
 import { certificatesAPI } from "../../services/api";
 import { featuredCertifications } from "../../data";
+import funprogImage from "../../assets/funprog.png";
+import aiCertificateImage from "../../assets/aicetify.png";
 import SectionHeading from "./SectionHeading";
 
+function getLocalCertificateImage(title = "") {
+  const normalizedTitle = title.toLowerCase();
+  if (normalizedTitle.includes("fundamental programming")) return funprogImage;
+  if (
+    normalizedTitle.includes("ai certificate") ||
+    normalizedTitle.includes("artificial intelligence")
+  ) return aiCertificateImage;
+  return "";
+}
+
 export default function Certifications() {
-  const [certifications, setCertifications] = useState(featuredCertifications);
+  const [certifications, setCertifications] = useState(
+    featuredCertifications.map((certificate) => ({
+      ...certificate,
+      image: getLocalCertificateImage(certificate.title),
+    })),
+  );
 
   useEffect(() => {
     let active = true;
@@ -18,7 +35,10 @@ export default function Certifications() {
             data.map((item) => ({
               title: item.title || "Certificate",
               description: item.provider || item.description || "Professional recognition",
-              image: item.img && item.img !== "#" ? item.img : "",
+              image:
+                item.img && item.img !== "#"
+                  ? item.img
+                  : getLocalCertificateImage(item.title),
               link: item.link && item.link !== "#" ? item.link : "",
             })),
           );

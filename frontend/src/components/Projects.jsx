@@ -72,7 +72,7 @@ const ProjectImage = ({ project, imageSrc, onError, featured = false }) => {
           alt={`${project.title} project preview`}
           loading="lazy"
           onError={onError}
-          className="h-full w-full object-cover transition-transform duration-700 group-hover/image:scale-[1.06]"
+          className="h-full w-full object-contain transition-transform duration-700 group-hover/image:scale-[1.03]"
         />
       ) : (
         <div className="flex h-full items-center justify-center bg-gradient-to-br from-blue-950 via-indigo-950 to-slate-950">
@@ -177,12 +177,12 @@ const Projects = () => {
     const databaseImage =
       project.image && project.image !== "#" ? project.image : null;
 
-    if (localImage && !imageStatus.local) {
-      return localImage;
-    }
-
     if (databaseImage && !imageStatus.database) {
       return databaseImage;
+    }
+
+    if (localImage && !imageStatus.local) {
+      return localImage;
     }
 
     return null;

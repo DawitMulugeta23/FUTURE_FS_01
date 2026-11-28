@@ -287,9 +287,8 @@ const Skills = () => {
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {certificates.map((cert) => {
                 const localImage = getLocalCertificateImage(cert.title);
-                const imageSrc = localImage || (
-                  cert.img && cert.img !== "#" ? cert.img : null
-                );
+                const imageSrc =
+                  cert.img && cert.img !== "#" ? cert.img : localImage;
 
                 return (
                 <article
