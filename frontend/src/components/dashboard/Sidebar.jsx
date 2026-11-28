@@ -5,23 +5,19 @@ import {
   Code2,
   FileBadge,
   FolderKanban,
-  Github,
   Home,
-  Linkedin,
   Mail,
   Menu,
   Moon,
-  Send,
-  Shield,
-  LockKeyhole,
   Sun,
   UserRound,
   X,
-  Youtube,
 } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
+import { FaGithub, FaLinkedin, FaTelegramPlane, FaYoutube } from "react-icons/fa";
 import demLogo from "../../assets/nightbreach_gui_assets/branding/dem_logo.png";
 import sidebarMountains from "../../assets/nightbreach_gui_assets/decorative/sidebar_mountains.png";
+import cybersecurityIcon from "../../assets/nightbreach_gui_assets/skills/cybersecurity_icon.png";
 import { setActiveSection, toggleDarkMode } from "../../features/navSlice";
 import { navigationItems, socialLinks } from "../../data";
 
@@ -37,10 +33,10 @@ const navigationIcons = {
 };
 
 const socialIcons = {
-  github: Github,
-  linkedin: Linkedin,
-  youtube: Youtube,
-  telegram: Send,
+  github: FaGithub,
+  linkedin: FaLinkedin,
+  youtube: FaYoutube,
+  telegram: FaTelegramPlane,
 };
 
 function SocialLinks({ compact = false }) {
@@ -58,7 +54,7 @@ function SocialLinks({ compact = false }) {
             aria-label={social.name}
             title={social.name}
           >
-            <Icon size={17} strokeWidth={2} aria-hidden="true" />
+            <Icon size={17} aria-hidden="true" />
           </a>
         );
       })}
@@ -101,18 +97,27 @@ export default function Sidebar() {
       .filter(Boolean);
     if (!sections.length) return undefined;
 
+    const updateActiveSection = () => {
+      const marker = window.innerHeight * 0.3;
+      const current = sections
+        .map((section) => ({ section, bounds: section.getBoundingClientRect() }))
+        .filter(({ bounds }) => bounds.top <= marker && bounds.bottom > marker)
+        .sort((a, b) => b.bounds.top - a.bounds.top)[0];
+      if (current) dispatch(setActiveSection(current.section.id));
+    };
+
     const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) dispatch(setActiveSection(visible.target.id));
-      },
+      updateActiveSection,
       { rootMargin: "-15% 0px -65% 0px", threshold: [0, 0.1, 0.4] },
     );
 
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    updateActiveSection();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", updateActiveSection);
+    };
   }, [dispatch]);
 
   useEffect(() => {
@@ -229,8 +234,7 @@ export default function Sidebar() {
           <div className="sidebar-motto-shade" />
           <div className="sidebar-motto-content">
             <div className="motto-shield" aria-hidden="true">
-              <Shield size={40} strokeWidth={1.7} />
-              <LockKeyhole size={15} strokeWidth={2} className="motto-lock" />
+              <img src={cybersecurityIcon} alt="" loading="lazy" />
             </div>
             <p>Build <span>•</span> Secure <span>•</span> Innovate Together</p>
           </div>

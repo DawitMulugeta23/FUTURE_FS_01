@@ -4,15 +4,16 @@ import { useSelector } from "react-redux";
 import { Route, HashRouter as Router, Routes } from "react-router-dom";
 
 import AdminPanel from "./components/AdminPanel";
-import AboutCard from "./components/dashboard/AboutCard";
-import ActivityCard from "./components/dashboard/ActivityCard";
-import ContactCard from "./components/dashboard/ContactCard";
-import ExperienceCard from "./components/dashboard/ExperienceCard";
+import About from "./components/dashboard/About";
+import Activity from "./components/dashboard/Activity";
+import Certifications from "./components/dashboard/Certifications";
+import Contact from "./components/dashboard/Contact";
+import Experience from "./components/dashboard/Experience";
 import Footer from "./components/dashboard/Footer";
 import Hero from "./components/dashboard/Hero";
-import ProjectsCard from "./components/dashboard/ProjectsCard";
+import Projects from "./components/dashboard/Projects";
 import Sidebar from "./components/dashboard/Sidebar";
-import SkillsCard from "./components/dashboard/SkillsCard";
+import Skills from "./components/dashboard/Skills";
 
 const MainApp = () => {
   const isDark = useSelector((state) => state.nav.darkMode);
@@ -28,17 +29,16 @@ const MainApp = () => {
       <Sidebar />
       <div className="dashboard-main">
         <Hero />
-        <main className="dashboard-content" aria-label="Portfolio overview">
-          <div className="dashboard-row dashboard-row-middle">
-            <AboutCard />
-            <SkillsCard />
-            <ExperienceCard />
+        <main className="portfolio-page" aria-label="Portfolio">
+          <About />
+          <Skills />
+          <Projects />
+          <div className="experience-certifications-grid">
+            <Experience />
+            <Certifications />
           </div>
-          <div className="dashboard-row dashboard-row-bottom">
-            <ProjectsCard />
-            <ActivityCard />
-            <ContactCard />
-          </div>
+          <Activity />
+          <Contact />
         </main>
         <Footer />
       </div>

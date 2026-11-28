@@ -1,0 +1,94 @@
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { Award, Trophy } from "lucide-react";
+import { certificatesAPI } from "../../services/api";
+import { featuredCertifications } from "../../data";
+import SectionHeading from "./SectionHeading";
+
+export default function Certifications() {
+  const [certifications, setCertifications] = useState(featuredCertifications);
+
+  useEffect(() => {
+    let active = true;
+    certificatesAPI
+      .getAll()
+      .then(({ data }) => {
+        if (active && Array.isArray(data) && data.length) {
+          setCertifications(
+            data.map((item) => ({
+              title: item.title || "Certificate",
+              description: item.provider || item.description || "Professional recognition",
+              image: item.img && item.img !== "#" ? item.img : "",
+              link: item.link && item.link !== "#" ? item.link : "",
+            })),
+          );
+        }
+      })
+      .catch((error) => {
+        console.error("Could not load certifications:", error);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return (
+    <motion.section
+      className="portfolio-section certifications-section"
+      id="certifications"
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.5, delay: 0.05 }}
+    >
+      <SectionHeading
+        icon={Trophy}
+        title="Certifications & Achievements"
+        subtitle="Recognitions that validate my skills"
+      />
+      <div className="certification-list">
+        {certifications.map((certificate, index) => {
+          const content = (
+            <>
+              <span className="certification-icon">
+                {certificate.image ? (
+                  <img
+                    src={certificate.image}
+                    alt={`${certificate.title} certificate`}
+                    loading="lazy"
+                  />
+                ) : (
+                  <Award size={20} aria-hidden="true" />
+                )}
+              </span>
+              <span className="certification-copy">
+                <strong>{certificate.title}</strong>
+                <small>{certificate.description}</small>
+              </span>
+              <span className="certification-star" aria-hidden="true">✦</span>
+            </>
+          );
+          return certificate.link ? (
+            <a
+              className="certification-card"
+              href={certificate.link}
+              key={certificate.title || index}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {content}
+            </a>
+          ) : (
+            <article
+              className="certification-card"
+              key={certificate.title || index}
+            >
+              {content}
+            </article>
+          );
+        })}
+      </div>
+    </motion.section>
+  );
+}

@@ -5,20 +5,18 @@ import {
   Code2,
   Rocket,
   Trophy,
-  UsersRound,
 } from "lucide-react";
 import profilePhoto from "../../assets/download.png";
 import { settingsAPI } from "../../services/api";
+import TopBar from "./TopBar";
 
 const statistics = [
   { value: "15+", label: "Projects", icon: Code2 },
   { value: "2+", label: "Years Experience", icon: Trophy },
   { value: "5+", label: "Certifications", icon: Trophy },
-  { value: "Top 5%", label: "in Challenges", icon: UsersRound },
 ];
 
 export default function Hero() {
-  const [workStatus, setWorkStatus] = useState(null);
   const [cvUrl, setCvUrl] = useState("");
   const [portraitUrl, setPortraitUrl] = useState(profilePhoto);
 
@@ -26,29 +24,22 @@ export default function Hero() {
     let active = true;
     const loadSettings = async () => {
       const results = await Promise.allSettled([
-        settingsAPI.getWorkStatus(),
         settingsAPI.getCV(),
         settingsAPI.getProfileImage(),
       ]);
       if (!active) return;
 
       if (results[0].status === "fulfilled") {
-        setWorkStatus(results[0].value.data?.workStatus ?? null);
+        setCvUrl(results[0].value.data?.cvUrl || "");
       } else {
-        console.error("Could not load availability status:", results[0].reason);
+        console.error("Could not load CV:", results[0].reason);
       }
 
       if (results[1].status === "fulfilled") {
-        setCvUrl(results[1].value.data?.cvUrl || "");
-      } else {
-        console.error("Could not load CV:", results[1].reason);
-      }
-
-      if (results[2].status === "fulfilled") {
-        const configuredImage = results[2].value.data?.profileImage;
+        const configuredImage = results[1].value.data?.profileImage;
         if (configuredImage) setPortraitUrl(configuredImage);
       } else {
-        console.error("Could not load profile image:", results[2].reason);
+        console.error("Could not load profile image:", results[1].reason);
       }
     };
 
@@ -58,27 +49,17 @@ export default function Hero() {
     };
   }, []);
 
+  const handlePortraitError = () => {
+    if (portraitUrl !== profilePhoto) {
+      setPortraitUrl(profilePhoto);
+    } else {
+      setPortraitUrl("");
+    }
+  };
+
   return (
     <section className="hero-section" id="home">
-      <div className="hero-topbar">
-        <div className="availability-label">
-          <span
-            className={`availability-dot ${workStatus === true ? "is-available" : ""}`}
-          />
-          <span>
-            {workStatus === null
-              ? "Availability status unavailable"
-              : workStatus
-                ? "Available for opportunities"
-                : "Currently unavailable"}
-          </span>
-        </div>
-        <p className="hero-tagline">
-          Turning Ideas into Secure &amp; Scalable Solutions
-          <span aria-hidden="true">//</span>
-        </p>
-      </div>
-
+      <TopBar />
       <div className="hero-content">
         <motion.div
           className="hero-copy"
@@ -87,13 +68,14 @@ export default function Hero() {
           transition={{ duration: 0.55, ease: "easeOut" }}
         >
           <p className="hero-greeting">Hello, I’m <span aria-hidden="true">👋</span></p>
-          <h2 className="hero-name">
+          <h1 className="hero-name">
             Dawit <span>Mulugeta</span>
-          </h2>
+          </h1>
           <p className="hero-role">Full Stack Developer &amp; Cybersecurity Enthusiast</p>
           <p className="hero-description">
             I build secure, scalable, and innovative solutions for the web,
             with a passion for cybersecurity, problem-solving, and technology.
+            Let’s create something amazing together!
           </p>
 
           <div className="hero-actions">
@@ -107,8 +89,7 @@ export default function Hero() {
               }
             >
               <Rocket size={17} aria-hidden="true" />
-              View My Projects
-              <span aria-hidden="true">→</span>
+              View My Projects <span aria-hidden="true">→</span>
             </button>
             {cvUrl && (
               <a
@@ -150,13 +131,14 @@ export default function Hero() {
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             aria-hidden="true"
           />
+          <div className="hero-earth-glow" aria-hidden="true" />
           <div className="portrait-frame">
             {portraitUrl ? (
               <img
                 className="hero-portrait"
                 src={portraitUrl}
-                alt="Portrait of Dawit Mulugeta"
-                onError={() => setPortraitUrl("")}
+                alt="Dawit Mulugeta"
+                onError={handlePortraitError}
               />
             ) : (
               <div className="portrait-placeholder">

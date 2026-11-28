@@ -1,4 +1,4 @@
-import { Heart } from "lucide-react";
+import { Zap } from "lucide-react";
 import { SocialLinks } from "./Sidebar";
 
 export default function Footer() {
@@ -7,8 +7,9 @@ export default function Footer() {
       <p className="footer-copy">
         © 2024 Dawit Mulugeta. All rights reserved.
         <span className="footer-divider">|</span>
-        Built with <Heart size={13} className="footer-heart" aria-label="love" />{" "}
-        and ☕ for the developer community.
+        Built with <span className="footer-heart">♥</span> and{" "}
+        <Zap size={13} className="footer-zap" aria-hidden="true" /> for a better
+        digital world.
       </p>
       <div className="footer-follow">
         <span>Follow me:</span>
