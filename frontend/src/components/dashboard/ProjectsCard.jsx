@@ -118,21 +118,22 @@ export default function ProjectsCard() {
                 className={`project-mini-card ${index === 0 ? "project-mini-featured" : ""}`}
                 key={project._id || `${project.title}-${index}`}
               >
-                {sourceImage ? (
-                  <img
-                    className="project-mini-art"
-                    src={sourceImage}
-                    alt={`${project.title} project artwork`}
-                    loading="lazy"
-                    onError={(event) => {
-                      event.currentTarget.hidden = true;
-                    }}
-                  />
-                ) : (
+                <span className="project-art-wrap">
+                  {sourceImage && (
+                    <img
+                      className="project-mini-art"
+                      src={sourceImage}
+                      alt={`${project.title} project artwork`}
+                      loading="lazy"
+                      onError={(event) => {
+                        event.currentTarget.hidden = true;
+                      }}
+                    />
+                  )}
                   <span className="project-mini-icon" aria-hidden="true">
-                    <Icon size={28} strokeWidth={1.7} />
+                    <Icon size={27} strokeWidth={1.7} />
                   </span>
-                )}
+                </span>
                 <h3>{project.title || "Untitled project"}</h3>
                 <p>{description}</p>
                 {projectLink ? (
