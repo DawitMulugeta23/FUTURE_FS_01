@@ -12,7 +12,6 @@ import TopBar from "./TopBar";
 
 const statistics = [
   { value: "15+", label: "Projects", icon: Code2 },
-  { value: "2+", label: "Years Experience", icon: Trophy },
   { value: "5+", label: "Certifications", icon: Trophy },
 ];
 
