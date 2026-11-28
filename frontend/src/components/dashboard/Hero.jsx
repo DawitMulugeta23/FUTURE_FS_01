@@ -7,6 +7,7 @@ import {
   Trophy,
   UsersRound,
 } from "lucide-react";
+import profilePhoto from "../../assets/download.png";
 import { settingsAPI } from "../../services/api";
 
 const statistics = [
@@ -19,7 +20,7 @@ const statistics = [
 export default function Hero() {
   const [workStatus, setWorkStatus] = useState(null);
   const [cvUrl, setCvUrl] = useState("");
-  const [portraitUrl, setPortraitUrl] = useState("/images/profile.png");
+  const [portraitUrl, setPortraitUrl] = useState(profilePhoto);
 
   useEffect(() => {
     let active = true;

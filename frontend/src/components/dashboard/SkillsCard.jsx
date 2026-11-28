@@ -3,8 +3,28 @@ import { motion } from "framer-motion";
 import { Award, Wrench } from "lucide-react";
 import { certificatesAPI, skillsAPI } from "../../services/api";
 import { skillItems } from "../../data";
+import programmingCertificateImage from "../../assets/funprog.png";
+import aiCertificateImage from "../../assets/aicetify.png";
 
 const normalize = (value = "") => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+function getLocalCertificateImage(title = "") {
+  const normalizedTitle = title.toLowerCase();
+  if (
+    normalizedTitle.includes("fundamental programming") ||
+    normalizedTitle.includes("programming fundamentals")
+  ) {
+    return programmingCertificateImage;
+  }
+  if (
+    normalizedTitle.includes("artificial intelligence") ||
+    normalizedTitle.includes("ai certificate") ||
+    normalizedTitle.includes("ai fundamentals")
+  ) {
+    return aiCertificateImage;
+  }
+  return "";
+}
 
 function findImage(skillName) {
   const key = normalize(skillName);
@@ -15,6 +35,7 @@ export default function SkillsCard() {
   const [skills, setSkills] = useState(skillItems);
   const [certificates, setCertificates] = useState([]);
   const [loadingCertificates, setLoadingCertificates] = useState(true);
+  const [certificatesOpen, setCertificatesOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -93,7 +114,14 @@ export default function SkillsCard() {
           );
         })}
       </div>
-      <div className="certificate-summary" id="certifications">
+      <button
+        className="certificate-summary"
+        id="certifications"
+        type="button"
+        onClick={() => setCertificatesOpen((open) => !open)}
+        aria-expanded={certificatesOpen}
+        aria-controls="certificate-list"
+      >
         <Award size={15} aria-hidden="true" />
         <span>
           {loadingCertificates
@@ -111,7 +139,53 @@ export default function SkillsCard() {
             ))}
           </div>
         )}
-      </div>
+      </button>
+      {certificatesOpen && (
+        <div className="certificate-list" id="certificate-list">
+          {certificates.length ? (
+            certificates.map((certificate, index) => {
+              const image =
+                certificate.img && certificate.img !== "#"
+                  ? certificate.img
+                  : getLocalCertificateImage(certificate.title);
+              return (
+                <article
+                  className="certificate-item"
+                  key={certificate._id || certificate.title || index}
+                >
+                  {image && (
+                    <img
+                      src={image}
+                      alt={`${certificate.title || "Certificate"} image`}
+                      loading="lazy"
+                    />
+                  )}
+                  <div>
+                    <strong>{certificate.title || "Untitled certificate"}</strong>
+                    {certificate.provider && <span>{certificate.provider}</span>}
+                  </div>
+                  {certificate.link && certificate.link !== "#" && (
+                    <a
+                      href={certificate.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`View ${certificate.title || "certificate"}`}
+                    >
+                      ↗
+                    </a>
+                  )}
+                </article>
+              );
+            })
+          ) : (
+            <p className="certificate-empty-state">
+              {loadingCertificates
+                ? "Loading certificates…"
+                : "No certificates are available yet."}
+            </p>
+          )}
+        </div>
+      )}
     </motion.article>
   );
 }
