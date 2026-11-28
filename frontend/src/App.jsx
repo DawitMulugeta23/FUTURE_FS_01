@@ -10,8 +10,6 @@ import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
-import Activity from "./components/Activity";
-
 const MainApp = () => {
   const isDark = useSelector((state) => state.nav.darkMode);
 
@@ -31,8 +29,7 @@ const MainApp = () => {
         <Experience />
         <Skills />
         <Projects />
-        <Activity />
-        <Contact />
+<Contact />
       </main>
 
       <footer

@@ -3,6 +3,14 @@ import { useSelector } from "react-redux";
 import { certificatesAPI, skillsAPI } from "../services/api";
 import funprogImage from "../assets/funprog.png";
 import aiCertificateImage from "../assets/aicetify.png";
+import cybersecurityIcon from "../assets/nightbreach_gui_assets/skills/cybersecurity_icon.png";
+import dockerIcon from "../assets/nightbreach_gui_assets/skills/docker_icon.png";
+import javaIcon from "../assets/nightbreach_gui_assets/skills/java_icon.png";
+import javascriptIcon from "../assets/nightbreach_gui_assets/skills/javascript_icon.png";
+import linuxIcon from "../assets/nightbreach_gui_assets/skills/linux_icon.png";
+import networkingIcon from "../assets/nightbreach_gui_assets/skills/networking_icon.png";
+import pythonIcon from "../assets/nightbreach_gui_assets/skills/python_icon.png";
+import reactIcon from "../assets/nightbreach_gui_assets/skills/react_icon.png";
 
 const categoryIcons = {
   frontend: "◈",
@@ -11,6 +19,25 @@ const categoryIcons = {
   devops: "⌘",
   tools: "⌘",
   other: "◇",
+};
+
+
+const getSkillIcon = (name = "") => {
+  const value = name.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+  const icons = [
+    { names: ["javascript", "js"], image: javascriptIcon },
+    { names: ["react", "reactjs"], image: reactIcon },
+    { names: ["python", "python3"], image: pythonIcon },
+    { names: ["java"], image: javaIcon },
+    { names: ["linux", "ubuntu", "kali"], image: linuxIcon },
+    { names: ["docker", "containers"], image: dockerIcon },
+    { names: ["networking", "network", "computernetworks"], image: networkingIcon },
+    { names: ["cybersecurity", "informationsecurity", "security"], image: cybersecurityIcon },
+  ];
+
+  const match = icons.find((item) => item.names.includes(value));
+  return match?.image || null;
 };
 
 const getLocalCertificateImage = (title = "") => {
@@ -198,8 +225,19 @@ const Skills = () => {
                           </p>
                         </div>
 
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600/10 text-lg text-blue-500 transition group-hover:bg-blue-600 group-hover:text-white">
-                          {categoryIcons[category.toLowerCase()] || "◇"}
+                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-blue-500/15 bg-blue-500/[0.07] transition duration-300 group-hover:scale-110 group-hover:border-blue-500/40">
+                          {getSkillIcon(skill.name) ? (
+                            <img
+                              src={getSkillIcon(skill.name)}
+                              alt={`${skill.name} icon`}
+                              className="h-8 w-8 object-contain"
+                              loading="lazy"
+                            />
+                          ) : (
+                            <span className="text-xl text-blue-500">
+                              {categoryIcons[category.toLowerCase()] || "◇"}
+                            </span>
+                          )}
                         </span>
                       </div>
 

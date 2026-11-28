@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import demLogo from "../assets/nightbreach_gui_assets/branding/dem_logo.png";
+import sidebarMountains from "../assets/nightbreach_gui_assets/decorative/sidebar_mountains.png";
 import { useDispatch, useSelector } from "react-redux";
 import {
   setActiveSection,
@@ -11,8 +13,7 @@ const NAV_ITEMS = [
   { id: "experience", label: "Experience", number: "03", description: "Education & projects" },
   { id: "skills", label: "Expertise", number: "04", description: "Tools & technologies" },
   { id: "projects", label: "Projects", number: "05", description: "Selected work" },
-  { id: "activity", label: "Activity", number: "06", description: "Current development" },
-  { id: "contact", label: "Contact", number: "07", description: "Get in touch" },
+  { id: "contact", label: "Contact", number: "06", description: "Get in touch" },
 ];
 
 const Navbar = () => {
@@ -193,15 +194,23 @@ const Navbar = () => {
       <aside
         className={`portfolio-sidebar fixed inset-y-0 left-0 z-40 hidden w-[270px] flex-col border-r px-6 py-7 transition-colors duration-300 lg:flex ${themeClasses.panel}`}
       >
+        <img
+          src={sidebarMountains}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-20 left-0 z-0 w-full opacity-30"
+        />
         <button
           type="button"
           onClick={() => handleNavClick("home")}
           aria-label="Go to homepage"
           className="group flex w-fit items-center gap-2 text-left"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-violet-600 text-lg font-black text-white shadow-lg shadow-blue-500/20">
-            D
-          </span>
+          <img
+            src={demLogo}
+            alt="DEM logo"
+            className="h-12 w-12 shrink-0 object-contain"
+          />
 
           <span>
             <span className="block text-lg font-extrabold tracking-tight">
@@ -219,7 +228,7 @@ const Navbar = () => {
           <span className={`text-[10px] font-bold uppercase tracking-[0.22em] ${themeClasses.subtle}`}>
             Main menu
           </span>
-          <span className={`text-[10px] ${themeClasses.subtle}`}>01 — 05</span>
+          <span className={`text-[10px] ${themeClasses.subtle}`}>01 — 06</span>
         </div>
 
         {renderNavigationLinks()}
