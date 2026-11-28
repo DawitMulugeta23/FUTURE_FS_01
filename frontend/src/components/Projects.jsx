@@ -6,9 +6,14 @@ import ecommerceImage from "../assets/ecommerce.png";
 import hrmsImage from "../assets/hrms.jpg";
 import examImage from "../assets/images.jpg";
 import videoPostImage from "../assets/images.png";
+import nightBreachImage from "../assets/night.png";
 
 const getLocalProjectImage = (title = "") => {
   const name = title.toLowerCase();
+
+  if (name.includes("nightbreach") || name.includes("night breach")) {
+    return nightBreachImage;
+  }
 
   if (name.includes("ecommerce") || name.includes("e-commerce")) {
     return ecommerceImage;
@@ -33,6 +38,15 @@ const getLocalProjectImage = (title = "") => {
   return null;
 };
 
+const nightBreachProject = {
+  _id: "nightbreach-featured",
+  title: "NightBreach",
+  tech: "Python, FastAPI, React, PostgreSQL, Docker",
+  link: "https://github.com/DawitMulugeta23/NightBreach",
+  image: "",
+  desc: "A hands-on cybersecurity learning platform designed to help learners develop practical security skills through structured learning paths, interactive labs, and realistic training environments.",
+};
+
 const Projects = () => {
   const isDark = useSelector((state) => state.nav.darkMode);
 
@@ -40,6 +54,14 @@ const Projects = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [failedImages, setFailedImages] = useState({});
+  const displayedProjects = [
+    nightBreachProject,
+    ...projects.filter(
+      (project) =>
+        !project.title?.toLowerCase().includes("nightbreach") &&
+        !project.title?.toLowerCase().includes("night breach")
+    ),
+  ];
 
   useEffect(() => {
     let active = true;
@@ -132,7 +154,7 @@ const Projects = () => {
 
           <div className="mt-8 flex flex-wrap gap-8">
             <div>
-              <p className="text-2xl font-black">{projects.length}</p>
+              <p className="text-2xl font-black">{displayedProjects.length}</p>
               <p className={`mt-1 text-xs ${theme.muted}`}>
                 Featured projects
               </p>
@@ -147,7 +169,7 @@ const Projects = () => {
           </div>
         </div>
 
-        {error && projects.length === 0 && (
+        {error && displayedProjects.length === 0 && (
           <div className="rounded-2xl border border-red-500/20 bg-red-500/5 p-8 text-center">
             <p className="font-semibold text-red-500">
               Unable to load projects.
@@ -158,7 +180,7 @@ const Projects = () => {
           </div>
         )}
 
-        {!error && projects.length === 0 && (
+        {!error && displayedProjects.length === 0 && (
           <div className={`rounded-2xl border p-12 text-center ${theme.card}`}>
             <p className="text-lg font-bold">No projects yet</p>
             <p className={`mt-2 text-sm ${theme.muted}`}>
@@ -167,9 +189,9 @@ const Projects = () => {
           </div>
         )}
 
-        {projects.length > 0 && (
+        {displayedProjects.length > 0 && (
           <div className="grid gap-7 md:grid-cols-2">
-            {projects.map((project, index) => {
+            {displayedProjects.map((project, index) => {
               const technologies = (project.tech || "")
                 .split(",")
                 .map((technology) => technology.trim())
