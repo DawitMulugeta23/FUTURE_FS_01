@@ -1,6 +1,7 @@
 import "./App.css";
 import { useSelector } from "react-redux";
 import { Route, HashRouter as Router, Routes } from "react-router-dom";
+
 import About from "./components/About";
 import AdminPanel from "./components/AdminPanel";
 import Contact from "./components/Contact";
@@ -14,7 +15,7 @@ const MainApp = () => {
 
   return (
     <div
-      className={`min-h-screen font-sans transition-colors duration-300 ${
+      className={`app-shell min-h-screen font-sans transition-colors duration-300 ${
         isDark
           ? "bg-[#080d1a] text-white"
           : "bg-[#f8faff] text-slate-900"
@@ -22,7 +23,7 @@ const MainApp = () => {
     >
       <Navbar />
 
-      <main>
+      <main className="portfolio-main">
         <Hero />
         <About />
         <Skills />
@@ -31,7 +32,7 @@ const MainApp = () => {
       </main>
 
       <footer
-        className={`border-t px-6 py-8 transition-colors duration-300 ${
+        className={`portfolio-footer border-t px-6 py-8 transition-colors duration-300 ${
           isDark
             ? "border-white/10 bg-[#080d1a]"
             : "border-slate-200 bg-white"
@@ -39,32 +40,34 @@ const MainApp = () => {
       >
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
           <div>
-            <a
-              href="#/"
+            <button
+              type="button"
+              onClick={() =>
+                document.getElementById("home")?.scrollIntoView({
+                  behavior: "smooth",
+                })
+              }
               className="text-lg font-black tracking-tight transition-colors hover:text-blue-500"
             >
               Dawit<span className="text-blue-500">.</span>
-            </a>
+            </button>
 
-            <p
-              className={`mt-1 text-xs ${
-                isDark ? "text-slate-500" : "text-slate-500"
-              }`}
-            >
+            <p className="mt-1 text-xs text-slate-500">
               Building practical solutions through technology.
             </p>
           </div>
 
-          <div
-            className={`text-xs ${
-              isDark ? "text-slate-500" : "text-slate-500"
-            }`}
-          >
+          <div className="text-xs text-slate-500">
             © {new Date().getFullYear()} Dawit Mulugeta. All rights reserved.
           </div>
 
-          <a
-            href="#hero"
+          <button
+            type="button"
+            onClick={() =>
+              document.getElementById("home")?.scrollIntoView({
+                behavior: "smooth",
+              })
+            }
             className="group flex items-center gap-2 text-xs font-semibold text-blue-500 transition-colors hover:text-blue-400"
           >
             Back to top
@@ -82,7 +85,7 @@ const MainApp = () => {
                 strokeLinejoin="round"
               />
             </svg>
-          </a>
+          </button>
         </div>
       </footer>
     </div>

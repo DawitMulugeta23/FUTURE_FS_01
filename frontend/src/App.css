@@ -8,6 +8,41 @@
   width: 100%;
 }
 
+.portfolio-sidebar {
+  width: 260px;
+}
+
+.portfolio-main {
+  min-height: 100vh;
+  min-width: 0;
+  margin-left: 260px;
+  width: calc(100% - 260px);
+}
+
+.portfolio-footer {
+  margin-left: 260px;
+}
+
+section[id] {
+  scroll-margin-top: 24px;
+}
+
+@media (max-width: 1023px) {
+  .portfolio-main {
+    width: 100%;
+    margin-left: 0;
+    padding-top: 72px;
+  }
+
+  .portfolio-footer {
+    margin-left: 0;
+  }
+
+  section[id] {
+    scroll-margin-top: 88px;
+  }
+}
+
 .site-footer {
   position: relative;
   z-index: 1;
