@@ -1,14 +1,23 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
-  content: [
-    "./src/**/*.{js,jsx,ts,tsx}",
-  ],
+export default {
+  content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        'dbu-blue': '#1e40af', // Debre Berhan University concept color
+        ink: "#070B1A",
+        panel: "#0B1030",
+        neon: {
+          purple: "#7C3AED",
+          violet: "#8B5CF6",
+          blue: "#3B82F6",
+          cyan: "#22D3EE",
+          green: "#22C55E",
+        },
+      },
+      fontFamily: {
+        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
       },
     },
   },
   plugins: [],
-}
+};

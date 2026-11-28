@@ -2,50 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ========================================
-   PORTFOLIO DESIGN SYSTEM
-======================================== */
-
 :root {
-  font-family:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
   color-scheme: dark;
   scroll-behavior: smooth;
-
-  --color-background: #080d1a;
-  --color-surface: #101a2d;
-  --color-primary: #3b82f6;
-  --color-accent: #8b5cf6;
-  --color-text: #f8fafc;
-  --color-muted: #94a3b8;
 }
-
-/* ========================================
-   GLOBAL RESET
-======================================== */
 
 * {
   box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  min-width: 320px;
+  scroll-padding-top: 20px;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: var(--color-background);
-  color: var(--color-text);
+  background: #070b1a;
+  color: #f5f6ff;
 }
 
 body,
@@ -75,104 +57,28 @@ img {
 }
 
 ::selection {
-  color: #ffffff;
-  background: #2563eb;
+  color: #fff;
+  background: #7c3aed;
 }
 
-/* ========================================
-   SCROLLBAR
-======================================== */
+:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
+}
 
 ::-webkit-scrollbar {
   width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #080d1a;
+  background: #070b1a;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  border: 2px solid #070b1a;
   border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #3b82f6;
-}
-
-/* ========================================
-   SECTION FOUNDATION
-======================================== */
-
-section {
-  position: relative;
-  width: 100%;
-  scroll-margin-top: 80px;
-}
-
-/* Consistent reusable content width */
-.container {
-  width: min(100% - 2.5rem, 1200px);
-  margin-inline: auto;
-}
-
-/* ========================================
-   REUSABLE ANIMATIONS
-======================================== */
-
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes pulse-glow {
-  0%,
-  100% {
-    box-shadow: 0 0 15px rgb(59 130 246 / 10%);
-  }
-
-  50% {
-    box-shadow: 0 0 30px rgb(59 130 246 / 25%);
-  }
-}
-
-.animate-fade-up {
-  animation: fade-up 0.7s ease-out both;
-}
-
-.animate-float {
-  animation: float 5s ease-in-out infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 3s ease-in-out infinite;
-}
-
-/* ========================================
-   ACCESSIBILITY
-======================================== */
-
-:focus-visible {
-  outline: 2px solid #60a5fa;
-  outline-offset: 4px;
+  background: #37315a;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -183,273 +89,5 @@ section {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-/* ========================================
-   RESPONSIVE
-======================================== */
-
-@media (max-width: 640px) {
-  .container {
-    width: min(100% - 2rem, 1200px);
-  }
-}
-
-/* =========================================================
-   PORTFOLIO VISUAL REFINEMENT
-   Premium dark interface · Purple / electric blue accents
-   Preserves the existing light-mode component classes.
-========================================================= */
-
-:root {
-  --color-background: #080b14;
-  --color-surface: #101827;
-  --color-primary: #4f8cff;
-  --color-accent: #8b5cf6;
-  --color-text: #f8fafc;
-  --color-muted: #94a3b8;
-  --portfolio-border: rgb(148 163 184 / 13%);
-  --portfolio-glow-blue: rgb(79 140 255 / 13%);
-  --portfolio-glow-purple: rgb(139 92 246 / 13%);
-}
-
-/* Smooth, consistent page behavior */
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 84px;
-}
-
-body {
-  overflow-x: hidden;
-  text-rendering: optimizeLegibility;
-}
-
-#root {
-  isolation: isolate;
-}
-
-/* Main application canvas */
-.app-shell {
-  position: relative;
-  isolation: isolate;
-}
-
-.portfolio-main {
-  position: relative;
-  isolation: isolate;
-}
-
-/* Refined sidebar surface without overriding light-mode backgrounds */
-.portfolio-sidebar {
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow: 14px 0 45px rgb(0 0 0 / 10%);
-}
-
-.portfolio-sidebar button {
-  transition:
-    background-color 180ms ease,
-    color 180ms ease,
-    border-color 180ms ease,
-    transform 180ms ease,
-    box-shadow 180ms ease;
-}
-
-.portfolio-sidebar button[aria-current="location"] {
-  box-shadow: inset 3px 0 0 var(--color-accent);
-}
-
-.portfolio-sidebar button:hover {
-  transform: translateX(2px);
-}
-
-/* Section rhythm and heading hierarchy */
-section[id] {
-  position: relative;
-  isolation: isolate;
-  scroll-margin-top: 32px;
-}
-
-section[id] h2 {
-  letter-spacing: -0.045em;
-  text-wrap: balance;
-}
-
-section[id] h3 {
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
-section[id] p {
-  text-wrap: pretty;
-}
-
-/* Card system: consistent depth and restrained hover motion */
-#about article,
-#experience article,
-#skills article,
-#projects article,
-#activity article,
-#contact article {
-  border-color: var(--portfolio-border);
-  transition:
-    transform 220ms ease,
-    border-color 220ms ease,
-    box-shadow 220ms ease;
-}
-
-#about article:hover,
-#experience article:hover,
-#skills article:hover,
-#projects article:hover,
-#activity article:hover,
-#contact article:hover {
-  transform: translateY(-4px);
-  border-color: rgb(139 92 246 / 34%);
-  box-shadow:
-    0 18px 45px rgb(0 0 0 / 13%),
-    0 0 28px var(--portfolio-glow-purple);
-}
-
-/* Project imagery */
-#projects article img {
-  transition:
-    transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    filter 300ms ease;
-}
-
-#projects article:hover img {
-  filter: saturate(1.08) contrast(1.03);
-}
-
-/* Primary actions */
-#home button,
-#contact button[type="submit"] {
-  transition:
-    transform 180ms ease,
-    box-shadow 180ms ease,
-    background-color 180ms ease;
-}
-
-#home button:hover,
-#contact button[type="submit"]:hover:not(:disabled) {
-  box-shadow:
-    0 10px 28px rgb(79 140 255 / 20%),
-    0 0 22px var(--portfolio-glow-blue);
-}
-
-/* Keyboard and form accessibility */
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible,
-button:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 3px;
-}
-
-#contact input,
-#contact textarea {
-  transition:
-    border-color 180ms ease,
-    box-shadow 180ms ease,
-    background-color 180ms ease;
-}
-
-#contact input:focus,
-#contact textarea:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 4px rgb(79 140 255 / 11%);
-}
-
-/* Profile presentation */
-#home img {
-  filter: drop-shadow(0 18px 35px rgb(0 0 0 / 18%));
-}
-
-/* Accent selection and scrollbar */
-::selection {
-  color: #fff;
-  background: #6d4bd1;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #4f8cff, #8b5cf6);
-}
-
-/* Subtle entrance treatment */
-@keyframes portfolio-enter {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-#about,
-#experience,
-#skills,
-#projects,
-#activity,
-#contact {
-  animation: portfolio-enter 650ms ease both;
-}
-
-/* Mobile refinement */
-@media (max-width: 1023px) {
-  .portfolio-main {
-    padding-top: 72px;
-  }
-
-  section[id] {
-    scroll-margin-top: 86px;
-  }
-}
-
-@media (max-width: 640px) {
-  section[id] {
-    scroll-margin-top: 78px;
-  }
-
-  #home {
-    padding-top: 2.5rem;
-  }
-
-  #home h1 {
-    font-size: clamp(2.8rem, 13vw, 4.5rem);
-    line-height: 1.02;
-  }
-
-  #projects article:hover,
-  #about article:hover,
-  #experience article:hover,
-  #skills article:hover,
-  #activity article:hover {
-    transform: none;
-  }
-}
-
-/* Respect reduced-motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  #about,
-  #experience,
-  #skills,
-  #projects,
-  #activity,
-  #contact {
-    animation: none;
-  }
-
-  #about article,
-  #experience article,
-  #skills article,
-  #projects article,
-  #activity article,
-  #contact article {
-    transition: none;
   }
 }

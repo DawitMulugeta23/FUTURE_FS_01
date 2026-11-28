@@ -1,94 +1,47 @@
 import "./App.css";
+import { useEffect } from "react";
 import { useSelector } from "react-redux";
 import { Route, HashRouter as Router, Routes } from "react-router-dom";
 
-import About from "./components/About";
 import AdminPanel from "./components/AdminPanel";
-import Contact from "./components/Contact";
-import Experience from "./components/Experience";
-import Hero from "./components/Hero";
-import Navbar from "./components/Navbar";
-import Projects from "./components/Projects";
-import Skills from "./components/Skills";
+import AboutCard from "./components/dashboard/AboutCard";
+import ActivityCard from "./components/dashboard/ActivityCard";
+import ContactCard from "./components/dashboard/ContactCard";
+import ExperienceCard from "./components/dashboard/ExperienceCard";
+import Footer from "./components/dashboard/Footer";
+import Hero from "./components/dashboard/Hero";
+import ProjectsCard from "./components/dashboard/ProjectsCard";
+import Sidebar from "./components/dashboard/Sidebar";
+import SkillsCard from "./components/dashboard/SkillsCard";
+
 const MainApp = () => {
   const isDark = useSelector((state) => state.nav.darkMode);
 
+  useEffect(() => {
+    const theme = isDark ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem("portfolio-theme", theme);
+  }, [isDark]);
+
   return (
-    <div
-      className={`app-shell min-h-screen font-sans transition-colors duration-300 ${
-        isDark
-          ? "bg-[#080d1a] text-white"
-          : "bg-[#f8faff] text-slate-900"
-      }`}
-    >
-      <Navbar />
-
-      <main className="portfolio-main">
+    <div className={`app-shell ${isDark ? "theme-dark" : "theme-light"}`}>
+      <Sidebar />
+      <div className="dashboard-main">
         <Hero />
-        <About />
-        <Experience />
-        <Skills />
-        <Projects />
-<Contact />
-      </main>
-
-      <footer
-        className={`portfolio-footer border-t px-6 py-8 transition-colors duration-300 ${
-          isDark
-            ? "border-white/10 bg-[#080d1a]"
-            : "border-slate-200 bg-white"
-        }`}
-      >
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
-          <div>
-            <button
-              type="button"
-              onClick={() =>
-                document.getElementById("home")?.scrollIntoView({
-                  behavior: "smooth",
-                })
-              }
-              className="text-lg font-black tracking-tight transition-colors hover:text-blue-500"
-            >
-              Dawit<span className="text-blue-500">.</span>
-            </button>
-
-            <p className="mt-1 text-xs text-slate-500">
-              Building practical solutions through technology.
-            </p>
+        <main className="dashboard-content" aria-label="Portfolio overview">
+          <div className="dashboard-row dashboard-row-middle">
+            <AboutCard />
+            <SkillsCard />
+            <ExperienceCard />
           </div>
-
-          <div className="text-xs text-slate-500">
-            © {new Date().getFullYear()} Dawit Mulugeta. All rights reserved.
+          <div className="dashboard-row dashboard-row-bottom">
+            <ProjectsCard />
+            <ActivityCard />
+            <ContactCard />
           </div>
-
-          <button
-            type="button"
-            onClick={() =>
-              document.getElementById("home")?.scrollIntoView({
-                behavior: "smooth",
-              })
-            }
-            className="group flex items-center gap-2 text-xs font-semibold text-blue-500 transition-colors hover:text-blue-400"
-          >
-            Back to top
-            <svg
-              className="h-4 w-4 transition-transform group-hover:-translate-y-1"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <path
-                d="M12 19V5m-7 7 7-7 7 7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
-        </div>
-      </footer>
+        </main>
+        <Footer />
+      </div>
     </div>
   );
 };
