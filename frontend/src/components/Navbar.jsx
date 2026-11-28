@@ -6,11 +6,13 @@ import {
 } from "../features/navSlice";
 
 const NAV_ITEMS = [
-  { id: "home", label: "Home", number: "01", description: "Introduction" },
+  { id: "home", label: "Overview", number: "01", description: "Introduction" },
   { id: "about", label: "About", number: "02", description: "My background" },
-  { id: "skills", label: "Skills", number: "03", description: "What I work with" },
-  { id: "projects", label: "Projects", number: "04", description: "Selected work" },
-  { id: "contact", label: "Contact", number: "05", description: "Get in touch" },
+  { id: "experience", label: "Experience", number: "03", description: "Education & projects" },
+  { id: "skills", label: "Expertise", number: "04", description: "Tools & technologies" },
+  { id: "projects", label: "Projects", number: "05", description: "Selected work" },
+  { id: "activity", label: "Activity", number: "06", description: "Current development" },
+  { id: "contact", label: "Contact", number: "07", description: "Get in touch" },
 ];
 
 const Navbar = () => {
@@ -189,7 +191,7 @@ const Navbar = () => {
     <>
       {/* Desktop sidebar */}
       <aside
-        className={`portfolio-sidebar fixed inset-y-0 left-0 z-40 hidden w-[260px] flex-col border-r px-6 py-7 transition-colors duration-300 lg:flex ${themeClasses.panel}`}
+        className={`portfolio-sidebar fixed inset-y-0 left-0 z-40 hidden w-[270px] flex-col border-r px-6 py-7 transition-colors duration-300 lg:flex ${themeClasses.panel}`}
       >
         <button
           type="button"

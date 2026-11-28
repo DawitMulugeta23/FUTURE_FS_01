@@ -6,28 +6,33 @@
 .app-shell {
   min-height: 100vh;
   width: 100%;
+  overflow-x: clip;
 }
 
 .portfolio-sidebar {
-  width: 260px;
+  width: 270px;
 }
 
 .portfolio-main {
   min-height: 100vh;
   min-width: 0;
-  margin-left: 260px;
-  width: calc(100% - 260px);
+  margin-left: 270px;
+  width: calc(100% - 270px);
 }
 
 .portfolio-footer {
-  margin-left: 260px;
+  margin-left: 270px;
 }
 
 section[id] {
-  scroll-margin-top: 24px;
+  scroll-margin-top: 28px;
 }
 
 @media (max-width: 1023px) {
+  .portfolio-sidebar {
+    width: 270px;
+  }
+
   .portfolio-main {
     width: 100%;
     margin-left: 0;

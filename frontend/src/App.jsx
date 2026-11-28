@@ -5,10 +5,12 @@ import { Route, HashRouter as Router, Routes } from "react-router-dom";
 import About from "./components/About";
 import AdminPanel from "./components/AdminPanel";
 import Contact from "./components/Contact";
+import Experience from "./components/Experience";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
+import Activity from "./components/Activity";
 
 const MainApp = () => {
   const isDark = useSelector((state) => state.nav.darkMode);
@@ -26,8 +28,10 @@ const MainApp = () => {
       <main className="portfolio-main">
         <Hero />
         <About />
+        <Experience />
         <Skills />
         <Projects />
+        <Activity />
         <Contact />
       </main>
 
