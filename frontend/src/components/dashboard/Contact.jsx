@@ -7,11 +7,34 @@ import {
   MapPin,
   Send,
 } from "lucide-react";
+import { FaGithub, FaLinkedin, FaTelegramPlane } from "react-icons/fa";
 import { contactAPI } from "../../services/api";
-import { SocialLinks } from "./Sidebar";
+import { socialLinks } from "../../data";
 import SectionHeading from "./SectionHeading";
 
 const initialForm = { name: "", email: "", message: "" };
+const contactSocials = [
+  {
+    name: "LinkedIn",
+    href: socialLinks.find((social) => social.icon === "linkedin").href,
+    Icon: FaLinkedin,
+  },
+  {
+    name: "GitHub",
+    href: socialLinks.find((social) => social.icon === "github").href,
+    Icon: FaGithub,
+  },
+  {
+    name: "Email",
+    href: "mailto:dawit.mulugeta@gmail.com",
+    Icon: Mail,
+  },
+  {
+    name: "Telegram",
+    href: socialLinks.find((social) => social.icon === "telegram").href,
+    Icon: FaTelegramPlane,
+  },
+];
 
 export default function Contact() {
   const [form, setForm] = useState(initialForm);
@@ -97,7 +120,21 @@ export default function Contact() {
               <span className="availability-dot is-available" aria-hidden="true" />
               <span>Available for opportunities</span>
             </div>
-            <SocialLinks compact />
+            <div className="social-links social-links-compact contact-social-links">
+              {contactSocials.map(({ name, href, Icon }) => (
+                <a
+                  key={name}
+                  className="social-link"
+                  href={href}
+                  target={name === "Email" ? undefined : "_blank"}
+                  rel={name === "Email" ? undefined : "noreferrer"}
+                  aria-label={name}
+                  title={name}
+                >
+                  <Icon size={17} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
           </div>
 
           <form className="contact-form-full" onSubmit={submitForm}>
